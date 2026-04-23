@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Élevé Constructions — Premium Home Renovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES — DESIGN TOKENS
+    ============================================= */
+    :root {
+      --black: #0a0a0a;
+      --off-black: #111111;
+      --dark: #1a1a1a;
+      --mid: #2e2e2e;
+      --muted: #6b6b6b;
+      --light-gray: #c8c8c8;
+      --off-white: #f5f3ef;
+      --white: #ffffff;
+      --gold: #b8975a;
+      --gold-light: #d4b07a;
+      --gold-dim: rgba(184,151,90,0.15);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* =============================================
+       CURSOR
+    ============================================= */
+    .cursor {
+      position: fixed; width: 10px; height: 10px;
+      background: var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.3s var(--ease-out), height 0.3s var(--ease-out), opacity 0.3s;
+      mix-blend-mode: difference;
+    }
+    .cursor-ring {
+      position: fixed; width: 38px; height: 38px;
+      border: 1px solid var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s var(--ease-out), width 0.4s var(--ease-out), height 0.4s var(--ease-out), opacity 0.3s;
+      opacity: 0.6;
+    }
+    .cursor.hovering { width: 20px; height: 20px; }
+    .cursor-ring.hovering { width: 60px; height: 60px; opacity: 0.3; }
+    @media (hover: none) { .cursor, .cursor-ring { display: none; } }
+
+    /* =============================================
+       GRAIN OVERLAY
+    ============================================= */
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 10000;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.5rem 4rem;
+      transition: background 0.5s var(--ease-out), padding 0.4s var(--ease-out), backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(184,151,90,0.1);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 2.5rem; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--light-gray);
+      position: relative; transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transition: transform 0.35s var(--ease-out);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.15em !important;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s !important;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+    .nav-cta::after { display: none !important; }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 1px; background: var(--off-white);
+      transition: transform 0.35s var(--ease-out), opacity 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; background: var(--off-black);
+      z-index: 999; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 2.5rem; font-weight: 300;
+      letter-spacing: 0.05em; color: var(--off-white);
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* =============================================
+       SECTION LABELS
+    ============================================= */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+    }
+
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 1rem 2.5rem;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-body);
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none; cursor: pointer; border-radius: 2px;
+      transition: background 0.35s var(--ease-out), transform 0.3s var(--ease-out), box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: translateX(-101%);
+      transition: transform 0.5s var(--ease-out);
+    }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(184,151,90,0.35);
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      color: var(--off-white);
+      font-family: var(--font-body);
+      font-size: 0.78rem; font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(245,243,239,0.3); cursor: pointer; border-radius: 2px;
+      transition: border-color 0.35s, color 0.35s, transform 0.3s var(--ease-out);
+    }
+    .btn-secondary:hover {
+      border-color: var(--off-white); color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-arrow {
+      display: inline-block; width: 18px; height: 1px;
+      background: currentColor; position: relative;
+      transition: width 0.3s var(--ease-out);
+    }
+    .btn-arrow::after {
+      content: ''; position: absolute; right: 0; top: 50%;
+      transform: translateY(-50%) rotate(35deg);
+      width: 7px; height: 1px; background: currentColor;
+      transform-origin: right center;
+    }
+    .btn-primary:hover .btn-arrow, .btn-secondary:hover .btn-arrow { width: 26px; }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: flex-end;
+      padding: 0 4rem 6rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.1) 30%, rgba(10,10,10,0.6) 70%, rgba(10,10,10,0.95) 100%),
+        linear-gradient(135deg, #1a1208 0%, #0d0d0d 40%, #0a0f1a 100%);
+    }
+    /* Architectural line art for hero bg */
+    .hero-bg-art {
+      position: absolute; inset: 0; z-index: 1; opacity: 0.06;
+      background-image:
+        repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 120px),
+        repeating-linear-gradient(0deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 120px);
+    }
+    .hero-bg-glow {
+      position: absolute; bottom: 0; right: 0; width: 60%; height: 70%;
+      background: radial-gradient(ellipse at 80% 100%, rgba(184,151,90,0.08) 0%, transparent 70%);
+      z-index: 2;
+    }
+    /* Floating image cards */
+    .hero-img-stack {
+      position: absolute; right: 4rem; top: 50%; transform: translateY(-50%);
+      width: min(480px, 42vw); z-index: 3;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .hero-img-card {
+      border-radius: 4px; overflow: hidden;
+      border: 1px solid rgba(184,151,90,0.2);
+      animation: floatCard 6s ease-in-out infinite;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .hero-img-card:nth-child(1) { grid-column: 1 / -1; height: 220px; animation-delay: 0s; }
+    .hero-img-card:nth-child(2) { height: 150px; animation-delay: -2s; }
+    .hero-img-card:nth-child(3) { height: 150px; animation-delay: -4s; }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero-img-card .img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1e1a12 0%, #2a2420 50%, #1a1614 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-img-card:nth-child(1) .img-placeholder {
+      background: linear-gradient(135deg, #181510 0%, #2c2416 60%, #1a1208 100%);
+    }
+    .hero-img-card:nth-child(2) .img-placeholder {
+      background: linear-gradient(135deg, #12141a 0%, #1e2030 60%, #111318 100%);
+    }
+    .hero-img-card:nth-child(3) .img-placeholder {
+      background: linear-gradient(135deg, #141810 0%, #202816 60%, #121410 100%);
+    }
+    .img-placeholder::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0, rgba(255,255,255,0.01) 1px, transparent 0, transparent 8px);
+    }
+    .img-label {
+      position: absolute; bottom: 10px; left: 10px;
+      font-size: 0.6rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.4);
+      background: rgba(0,0,0,0.4); padding: 3px 8px; border-radius: 2px;
+    }
+    .hero-content { position: relative; z-index: 4; max-width: 680px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid rgba(184,151,90,0.4);
+      border-radius: 100px;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2rem;
+      background: rgba(184,151,90,0.05);
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      color: var(--light-gray);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .hero-stat-bar {
+      position: absolute; right: 4rem; bottom: 5rem; z-index: 4;
+      display: flex; gap: 2.5rem;
+    }
+    .hero-stat { text-align: right; }
+    .hero-stat-number {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 300;
+      color: var(--white); line-height: 1;
+      display: block;
+    }
+    .hero-stat-label {
+      font-size: 0.65rem; font-weight: 400; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    .hero-scroll span {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); writing-mode: vertical-rl;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 60px; background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* =============================================
+       TRUST BAR
+    ============================================= */
+    #trust {
+      background: var(--off-black);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 2.5rem 4rem;
+    }
+    .trust-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .trust-left {
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); white-space: nowrap;
+    }
+    .trust-logos { display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+    .trust-logo {
+      font-family: var(--font-display); font-size: 1rem; font-weight: 500;
+      color: rgba(255,255,255,0.25); letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .trust-logo:hover { color: rgba(255,255,255,0.5); }
+    .trust-divider { width: 1px; height: 30px; background: rgba(255,255,255,0.1); }
+    .trust-stars {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; font-size: 0.9rem; }
+    .trust-count { color: var(--off-white); font-weight: 500; }
+
+    /* =============================================
+       SERVICES SECTION
+    ============================================= */
+    #services { padding: 8rem 4rem; }
+    .section-header { margin-bottom: 5rem; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300; line-height: 1.15;
+      letter-spacing: -0.01em; color: var(--white);
+      max-width: 600px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-desc {
+      font-size: 1rem; color: var(--muted); max-width: 500px; margin-top: 1rem;
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .service-card {
+      background: var(--off-black); padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      transition: background 0.4s var(--ease-out);
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--gold-dim) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s var(--ease-out);
+    }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transition: transform 0.45s var(--ease-out);
+    }
+    .service-card:hover { background: #141414; }
+    .service-card:hover::before { opacity: 1; }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      width: 44px; height: 44px; margin-bottom: 1.75rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .service-icon svg { width: 100%; height: 100%; stroke: var(--gold); fill: none; stroke-width: 1.2; }
+    .service-num {
+      position: absolute; top: 2rem; right: 2rem;
+      font-family: var(--font-display); font-size: 3rem; font-weight: 300;
+      color: rgba(255,255,255,0.04); line-height: 1;
+    }
+    .service-name {
+      font-family: var(--font-display); font-size: 1.5rem; font-weight: 400;
+      color: var(--white); margin-bottom: 0.75rem; line-height: 1.3;
+    }
+    .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 1.5rem; font-size: 0.72rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); font-weight: 500;
+      transition: gap 0.3s;
+    }
+    .service-card:hover .service-link { gap: 0.8rem; }
+
+    /* =============================================
+       PORTFOLIO / GALLERY
+    ============================================= */
+    #portfolio { padding: 8rem 4rem; background: var(--off-black); }
+    .portfolio-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 4rem; gap: 2rem; flex-wrap: wrap;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 300px 280px;
+      gap: 12px;
+    }
+    .portfolio-item {
+      position: relative; overflow: hidden; border-radius: 3px;
+      cursor: pointer;
+    }
+    .portfolio-item:nth-child(1) { grid-column: 1 / 7; grid-row: 1; }
+    .portfolio-item:nth-child(2) { grid-column: 7 / 10; grid-row: 1; }
+    .portfolio-item:nth-child(3) { grid-column: 10 / 13; grid-row: 1; }
+    .portfolio-item:nth-child(4) { grid-column: 1 / 5; grid-row: 2; }
+    .portfolio-item:nth-child(5) { grid-column: 5 / 9; grid-row: 2; }
+    .portfolio-item:nth-child(6) { grid-column: 9 / 13; grid-row: 2; }
+    .portfolio-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .portfolio-item:hover .portfolio-bg { transform: scale(1.05); }
+    /* Richly colored portfolio placeholder backgrounds */
+    .pf-1 { background: linear-gradient(135deg, #1a120a 0%, #2e200e 40%, #1e160a 100%); }
+    .pf-2 { background: linear-gradient(135deg, #0e1218 0%, #1a2030 50%, #0c1018 100%); }
+    .pf-3 { background: linear-gradient(135deg, #101614 0%, #1a2820 50%, #0c1410 100%); }
+    .pf-4 { background: linear-gradient(135deg, #18100a 0%, #241808 40%, #160e06 100%); }
+    .pf-5 { background: linear-gradient(135deg, #0a0e12 0%, #14202a 50%, #080c10 100%); }
+    .pf-6 { background: linear-gradient(135deg, #120a0a 0%, #201414 50%, #100808 100%); }
+    .portfolio-bg::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(60deg, rgba(255,255,255,0.01) 0, rgba(255,255,255,0.01) 1px, transparent 0, transparent 10px);
+    }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 50%);
+      opacity: 0; transition: opacity 0.45s var(--ease-out);
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-info {}
+    .portfolio-type {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 0.35rem;
+    }
+    .portfolio-title {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--white);
+    }
+
+    /* =============================================
+       WHY CHOOSE US
+    ============================================= */
+    #why { padding: 8rem 4rem; }
+    .why-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .why-left {}
+    .why-image {
+      position: relative; border-radius: 4px; overflow: hidden;
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, #141008 0%, #201808 50%, #120e06 100%);
+      border: 1px solid rgba(184,151,90,0.15);
+    }
+    .why-image::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0, rgba(255,255,255,0.01) 1px, transparent 0, transparent 8px);
+    }
+    .why-image-badge {
+      position: absolute; bottom: 2rem; left: 2rem; right: 2rem;
+      background: rgba(10,10,10,0.85); backdrop-filter: blur(12px);
+      border: 1px solid rgba(184,151,90,0.2);
+      border-radius: 4px; padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .badge-icon {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gold-dim); border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .badge-icon svg { width: 20px; height: 20px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .badge-text span { display: block; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+    .badge-text strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); font-weight: 400; }
+    .why-right {}
+    .why-items { display: flex; flex-direction: column; gap: 0; }
+    .why-item {
+      padding: 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: padding-left 0.35s var(--ease-out);
+    }
+    .why-item:hover { padding-left: 0.5rem; }
+    .why-item-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border: 1px solid rgba(184,151,90,0.3); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--gold-dim);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .why-item:hover .why-item-icon { background: rgba(184,151,90,0.2); border-color: var(--gold); }
+    .why-item-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .why-item-title {
+      font-family: var(--font-display); font-size: 1.25rem; font-weight: 400;
+      color: var(--white); margin-bottom: 0.35rem;
+    }
+    .why-item-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* =============================================
+       PROCESS SECTION
+    ============================================= */
+    #process { padding: 8rem 4rem; background: var(--off-black); }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      margin-top: 5rem; position: relative;
+    }
+    .process-grid::before {
+      content: ''; position: absolute; top: 2rem; left: 6%; right: 6%;
+      height: 1px; background: linear-gradient(to right, transparent, var(--gold), var(--gold), transparent);
+      opacity: 0.3;
+    }
+    .process-step {
+      padding: 3rem 2.5rem; position: relative; text-align: center;
+    }
+    .process-step::before {
+      content: ''; position: absolute; top: 1.85rem; left: -1px; right: -1px;
+      height: 1px; display: none;
+    }
+    .step-num-circle {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--black); border: 1px solid rgba(184,151,90,0.4);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 2rem;
+      position: relative; z-index: 1;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .process-step:hover .step-num-circle {
+      border-color: var(--gold); background: var(--gold-dim);
+    }
+    .step-num {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 400; color: var(--gold);
+    }
+    .step-title {
+      font-family: var(--font-display); font-size: 1.4rem; font-weight: 400;
+      color: var(--white); margin-bottom: 0.75rem;
+    }
+    .step-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* =============================================
+       TESTIMONIALS
+    ============================================= */
+    #testimonials { padding: 8rem 4rem; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .testimonial-card {
+      background: var(--off-black); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 4px; padding: 2.5rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.35s, transform 0.35s var(--ease-out);
+    }
+    .testimonial-card:hover {
+      border-color: rgba(184,151,90,0.25);
+      transform: translateY(-4px);
+    }
+    .testimonial-card::before {
+      content: '"'; position: absolute; top: 1rem; right: 1.5rem;
+      font-family: var(--font-display); font-size: 8rem; font-weight: 300;
+      color: rgba(184,151,90,0.05); line-height: 1;
+    }
+    .testi-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 1.5rem; }
+    .testi-text {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 300;
+      font-style: italic; color: var(--off-white); line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 1rem; }
+    .testi-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #8a6e3a 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.1rem; color: var(--black);
+      font-weight: 500; flex-shrink: 0;
+    }
+    .testi-name { font-weight: 500; font-size: 0.95rem; color: var(--white); }
+    .testi-detail { font-size: 0.78rem; color: var(--muted); }
+    .testi-result {
+      display: inline-block; margin-top: 0.4rem;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      background: var(--gold-dim); padding: 2px 8px; border-radius: 2px;
+    }
+
+    /* =============================================
+       CTA SECTION
+    ============================================= */
+    #cta {
+      padding: 8rem 4rem;
+      background: linear-gradient(135deg, #0f0c06 0%, #141008 50%, #0a0a0a 100%);
+      position: relative; overflow: hidden;
+      border-top: 1px solid rgba(184,151,90,0.1);
+      border-bottom: 1px solid rgba(184,151,90,0.1);
+    }
+    #cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(184,151,90,0.07) 0%, transparent 70%);
+    }
+    .cta-inner { text-align: center; position: relative; z-index: 1; }
+    .cta-urgency {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1.2rem;
+      background: rgba(184,151,90,0.1); border: 1px solid rgba(184,151,90,0.3);
+      border-radius: 100px; margin-bottom: 2rem;
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+    }
+    .cta-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.5vw, 5rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--white); margin-bottom: 1.25rem;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-sub { font-size: 1.05rem; color: var(--muted); max-width: 500px; margin: 0 auto 3rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .cta-note {
+      margin-top: 2rem; font-size: 0.78rem; color: var(--muted);
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .cta-note::before, .cta-note::after {
+      content: ''; display: inline-block; width: 30px; height: 1px; background: rgba(255,255,255,0.1);
+    }
+
+    /* =============================================
+       CONTACT / BOOKING SECTION
+    ============================================= */
+    #contact { padding: 8rem 4rem; background: var(--off-black); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+    }
+    .contact-left {}
+    .contact-info { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-item-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border: 1px solid rgba(184,151,90,0.3); border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--gold-dim);
+    }
+    .contact-item-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .contact-item-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    .contact-item-val { font-size: 0.95rem; color: var(--off-white); }
+    .form-wrap { }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+    .form-label {
+      display: block; font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 3px; padding: 0.9rem 1.1rem;
+      color: var(--off-white); font-family: var(--font-body); font-size: 0.95rem; font-weight: 300;
+      transition: border-color 0.3s, background 0.3s;
+      outline: none; appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.2); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold); background: rgba(184,151,90,0.04);
+    }
+    .form-select { cursor: pointer; }
+    .form-textarea { resize: none; height: 120px; line-height: 1.6; }
+    .form-submit {
+      width: 100%; padding: 1.1rem;
+      background: var(--gold); color: var(--black);
+      font-family: var(--font-body); font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border: none; cursor: pointer; border-radius: 2px;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(184,151,90,0.3);
+    }
+    .form-note { margin-top: 1rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      padding: 3rem 4rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--white);
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 0.75rem; color: var(--muted); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 0.75rem; color: var(--muted); transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1100px) {
+      nav { padding: 1.5rem 2rem; }
+      nav.scrolled { padding: 1rem 2rem; }
+      #hero { padding: 0 2rem 6rem; }
+      .hero-img-stack { display: none; }
+      .hero-stat-bar { display: none; }
+      #services, #portfolio, #why, #process, #testimonials, #cta, #contact { padding: 6rem 2rem; }
+      #trust { padding: 2rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .why-image { aspect-ratio: 16/7; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid::before { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .portfolio-item { grid-column: auto !important; grid-row: auto !important; height: 200px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-grid::before { display: none; }
+      .hero-cta-group { flex-direction: column; align-items: flex-start; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+      .cta-btns { flex-direction: column; align-items: center; }
+    }
+    @media (max-width: 480px) {
+      #hero { padding: 0 1.25rem 5rem; }
+      #services, #portfolio, #why, #process, #testimonials, #cta, #contact { padding: 5rem 1.25rem; }
+      nav { padding: 1.25rem; }
+      nav.scrolled { padding: 1rem 1.25rem; }
+      #trust { padding: 2rem 1.25rem; }
+      footer { padding: 2rem 1.25rem; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .portfolio-item { height: 220px; }
+    }
+
+    /* Success message */
+    .form-success {
+      display: none; text-align: center; padding: 2.5rem;
+      background: var(--gold-dim); border: 1px solid rgba(184,151,90,0.3);
+      border-radius: 4px;
+    }
+    .form-success.show { display: block; }
+    .form-success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .form-success-title {
+      font-family: var(--font-display); font-size: 1.8rem; color: var(--white); margin-bottom: 0.5rem;
+    }
+    .form-success-sub { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<!-- GRAIN OVERLAY -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#portfolio" onclick="closeMobile()">Projects</a>
+  <a href="#why" onclick="closeMobile()">Why Us</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- =============================================
+     NAVIGATION
+============================================= -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Élevé<span>.</span></a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Projects</a>
+    <a href="#why">Why Us</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Book Consultation</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- =============================================
+     HERO SECTION
+============================================= -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg-art"></div>
+    <div class="hero-bg-glow"></div>
+  </div>
+
+  <!-- Floating project preview cards -->
+  <div class="hero-img-stack" aria-hidden="true">
+    <div class="hero-img-card">
+      <div class="img-placeholder">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="rgba(184,151,90,0.15)" stroke-width="1">
+          <rect x="10" y="20" width="40" height="30"/>
+          <line x1="10" y1="20" x2="30" y2="8"/><line x1="50" y1="20" x2="30" y2="8"/>
+          <rect x="22" y="32" width="16" height="18"/>
+        </svg>
+        <span class="img-label">Kitchen — Bellevue, WA</span>
+      </div>
+    </div>
+    <div class="hero-img-card">
+      <div class="img-placeholder">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="rgba(184,151,90,0.15)" stroke-width="1">
+          <circle cx="20" cy="20" r="14"/><line x1="20" y1="6" x2="20" y2="34"/>
+          <line x1="6" y1="20" x2="34" y2="20"/>
+        </svg>
+        <span class="img-label">Master Bath</span>
+      </div>
+    </div>
+    <div class="hero-img-card">
+      <div class="img-placeholder">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="rgba(184,151,90,0.15)" stroke-width="1">
+          <rect x="5" y="12" width="30" height="22"/>
+          <line x1="5" y1="12" x2="20" y2="4"/><line x1="35" y1="12" x2="20" y2="4"/>
+        </svg>
+        <span class="img-label">Living Space</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge reveal">
+      <span class="hero-badge-dot"></span>
+      Now Accepting Projects for Q3 2026
+    </div>
+    <h1 class="hero-headline reveal reveal-delay-1">
+      Turn Your Home<br>Into a <em>Modern<br>Masterpiece</em>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      We don't just renovate homes — we engineer living experiences. Every project is handled by licensed craftsmen using premium materials, delivered on time, with zero compromise.
+    </p>
+    <div class="hero-cta-group reveal reveal-delay-3">
+      <a href="#contact" class="btn-primary">
+        Get Free Consultation
+        <span class="btn-arrow"></span>
+      </a>
+      <a href="#portfolio" class="btn-secondary">
+        View Projects
+        <span class="btn-arrow"></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stat-bar reveal reveal-delay-4" aria-hidden="true">
+    <div class="hero-stat">
+      <span class="hero-stat-number">340+</span>
+      <span class="hero-stat-label">Projects Completed</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-number">98%</span>
+      <span class="hero-stat-label">Client Satisfaction</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-number">12yr</span>
+      <span class="hero-stat-label">Licensed & Insured</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- =============================================
+     TRUST BAR
+============================================= -->
+<section id="trust">
+  <div class="trust-inner reveal">
+    <div class="trust-left">Trusted by homeowners across the Pacific Northwest</div>
+    <div class="trust-logos">
+      <span class="trust-logo">Houzz</span>
+      <span class="trust-logo">NAHB</span>
+      <span class="trust-logo">Angi Pro</span>
+      <span class="trust-logo">NKBA</span>
+      <span class="trust-logo">EPA Lead</span>
+    </div>
+    <div class="trust-divider" aria-hidden="true"></div>
+    <div class="trust-stars">
+      <span class="stars">★★★★★</span>
+      <span class="trust-count">4.9</span>
+      <span>from 210+ verified reviews</span>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SERVICES SECTION
+============================================= -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label reveal">Our Expertise</div>
+    <h2 class="section-title reveal reveal-delay-1">
+      Every Room.<br><em>Reimagined.</em>
+    </h2>
+    <p class="section-desc reveal reveal-delay-2">From full-scale renovations to precision finish work — we handle every inch of your vision with care and expertise.</p>
+  </div>
+
+  <div class="services-grid">
+    <!-- Service 1 -->
+    <div class="service-card reveal">
+      <span class="service-num" aria-hidden="true">01</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="18" width="32" height="20" rx="1"/>
+          <line x1="6" y1="18" x2="22" y2="8"/><line x1="38" y1="18" x2="22" y2="8"/>
+          <rect x="16" y="26" width="12" height="12"/>
+          <line x1="12" y1="22" x2="12" y2="38"/>
+          <line x1="32" y1="22" x2="32" y2="38"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Full Home Renovation</h3>
+      <p class="service-desc">Complete structural and aesthetic transformations. We rebuild your space from the foundation up — no corner cut, no detail missed.</p>
+      <a href="#contact" class="service-link">Inquire <span class="btn-arrow"></span></a>
+    </div>
+    <!-- Service 2 -->
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num" aria-hidden="true">02</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="10" width="36" height="26" rx="1"/>
+          <line x1="14" y1="10" x2="14" y2="36"/>
+          <line x1="30" y1="10" x2="30" y2="36"/>
+          <line x1="4" y1="22" x2="40" y2="22"/>
+          <circle cx="22" cy="22" r="3"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Kitchen Remodel</h3>
+      <p class="service-desc">Gourmet kitchens built to impress and perform. Custom cabinetry, quartz countertops, and premium appliance integration.</p>
+      <a href="#contact" class="service-link">Inquire <span class="btn-arrow"></span></a>
+    </div>
+    <!-- Service 3 -->
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num" aria-hidden="true">03</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="8" width="28" height="28" rx="1"/>
+          <rect x="16" y="20" width="12" height="16"/>
+          <line x1="8" y1="18" x2="36" y2="18"/>
+          <circle cx="28" cy="13" r="3"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Bathroom & Spa</h3>
+      <p class="service-desc">Spa-quality bathrooms with heated floors, frameless glass, and luxury fixtures. Your personal retreat, built to last decades.</p>
+      <a href="#contact" class="service-link">Inquire <span class="btn-arrow"></span></a>
+    </div>
+    <!-- Service 4 -->
+    <div class="service-card reveal">
+      <span class="service-num" aria-hidden="true">04</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="26" width="10" height="12"/>
+          <rect x="17" y="18" width="10" height="20"/>
+          <rect x="28" y="10" width="10" height="28"/>
+          <line x1="6" y1="38" x2="38" y2="38"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Additions & Expansions</h3>
+      <p class="service-desc">Add square footage and value to your property. From master suites to sunrooms — seamlessly blended with your existing home.</p>
+      <a href="#contact" class="service-link">Inquire <span class="btn-arrow"></span></a>
+    </div>
+    <!-- Service 5 -->
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num" aria-hidden="true">05</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="14" stroke-dasharray="4 3"/>
+          <circle cx="22" cy="22" r="6"/>
+          <line x1="22" y1="4" x2="22" y2="8"/>
+          <line x1="22" y1="36" x2="22" y2="40"/>
+          <line x1="4" y1="22" x2="8" y2="22"/>
+          <line x1="36" y1="22" x2="40" y2="22"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Interior Architecture</h3>
+      <p class="service-desc">Space planning and interior design services that elevate flow, function, and form — every element intentional, every finish flawless.</p>
+      <a href="#contact" class="service-link">Inquire <span class="btn-arrow"></span></a>
+    </div>
+    <!-- Service 6 -->
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num" aria-hidden="true">06</span>
+      <div class="service-icon">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 32 C8 20, 14 14, 22 10 C30 14, 36 20, 36 32"/>
+          <line x1="8" y1="32" x2="36" y2="32"/>
+          <line x1="22" y1="10" x2="22" y2="32"/>
+          <path d="M14 24 C16 20, 20 18, 22 18 C24 18, 28 20, 30 24"/>
+        </svg>
+      </div>
+      <h3 class="service-name">Outdoor Living</h3>
+      <p class="service-desc">Premium decks, outdoor kitchens, and landscaping that extend your living space into the open air — year-round entertaining perfected.</p>
+      <a href="#contact" class="service-link">Inquire <span class="btn-arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     PORTFOLIO SECTION
+============================================= -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-label reveal">Recent Work</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Projects That<br><em>Speak for Themselves</em>
+      </h2>
+    </div>
+    <a href="#contact" class="btn-secondary reveal reveal-delay-2">
+      Start Your Project <span class="btn-arrow"></span>
+    </a>
+  </div>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item reveal">
+      <div class="portfolio-bg pf-1">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.06" viewBox="0 0 600 300"><rect x="50" y="60" width="500" height="200" fill="none" stroke="#b8975a" stroke-width="1"/><line x1="50" y1="60" x2="300" y2="20" stroke="#b8975a" stroke-width="1"/><line x1="550" y1="60" x2="300" y2="20" stroke="#b8975a" stroke-width="1"/><rect x="230" y="160" width="140" height="100" fill="none" stroke="#b8975a" stroke-width="1"/></svg>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <span class="portfolio-type">Full Renovation</span>
+          <div class="portfolio-title">The Ashwood Residence</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1">
+      <div class="portfolio-bg pf-2">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.06" viewBox="0 0 300 300"><rect x="30" y="30" width="240" height="240" fill="none" stroke="#b8975a" stroke-width="1"/><circle cx="150" cy="150" r="80" fill="none" stroke="#b8975a" stroke-width="1"/><circle cx="150" cy="150" r="40" fill="none" stroke="#b8975a" stroke-width="1"/></svg>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <span class="portfolio-type">Bathroom</span>
+          <div class="portfolio-title">Spa Master Suite</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2">
+      <div class="portfolio-bg pf-3">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.06" viewBox="0 0 300 300"><line x1="0" y1="100" x2="300" y2="100" stroke="#b8975a" stroke-width="1"/><line x1="0" y1="200" x2="300" y2="200" stroke="#b8975a" stroke-width="1"/><line x1="100" y1="0" x2="100" y2="300" stroke="#b8975a" stroke-width="1"/><line x1="200" y1="0" x2="200" y2="300" stroke="#b8975a" stroke-width="1"/></svg>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <span class="portfolio-type">Outdoor</span>
+          <div class="portfolio-title">Garden Pavilion</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal">
+      <div class="portfolio-bg pf-4">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.06" viewBox="0 0 400 280"><rect x="20" y="60" width="160" height="200" fill="none" stroke="#b8975a" stroke-width="1"/><rect x="220" y="60" width="160" height="200" fill="none" stroke="#b8975a" stroke-width="1"/><line x1="20" y1="150" x2="380" y2="150" stroke="#b8975a" stroke-width="1"/></svg>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <span class="portfolio-type">Kitchen</span>
+          <div class="portfolio-title">Chef's Kitchen Overhaul</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1">
+      <div class="portfolio-bg pf-5">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.06" viewBox="0 0 400 280"><polygon points="200,20 380,260 20,260" fill="none" stroke="#b8975a" stroke-width="1"/><polygon points="200,80 320,260 80,260" fill="none" stroke="#b8975a" stroke-width="1"/></svg>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <span class="portfolio-type">Addition</span>
+          <div class="portfolio-title">Second Story Addition</div>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2">
+      <div class="portfolio-bg pf-6">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.06" viewBox="0 0 400 280"><circle cx="200" cy="140" r="100" fill="none" stroke="#b8975a" stroke-width="1"/><circle cx="200" cy="140" r="60" fill="none" stroke="#b8975a" stroke-width="1"/><circle cx="200" cy="140" r="20" fill="none" stroke="#b8975a" stroke-width="1"/></svg>
+      </div>
+      <div class="portfolio-overlay">
+        <div class="portfolio-info">
+          <span class="portfolio-type">Interior Design</span>
+          <div class="portfolio-title">Minimalist Open Plan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     WHY CHOOSE US
+============================================= -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-left reveal">
+      <div class="why-image">
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.08" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <rect x="40" y="80" width="320" height="360" fill="none" stroke="#b8975a" stroke-width="1"/>
+          <line x1="40" y1="80" x2="200" y2="30" stroke="#b8975a" stroke-width="1"/>
+          <line x1="360" y1="80" x2="200" y2="30" stroke="#b8975a" stroke-width="1"/>
+          <rect x="150" y="300" width="100" height="140" fill="none" stroke="#b8975a" stroke-width="1"/>
+          <rect x="60" y="160" width="100" height="80" fill="none" stroke="#b8975a" stroke-width="1"/>
+          <rect x="240" y="160" width="100" height="80" fill="none" stroke="#b8975a" stroke-width="1"/>
+          <line x1="40" y1="250" x2="360" y2="250" stroke="#b8975a" stroke-width="1"/>
+          <line x1="200" y1="30" x2="200" y2="440" stroke="#b8975a" stroke-width="0.5"/>
+        </svg>
+        <div class="why-image-badge">
+          <div class="badge-icon">
+            <svg viewBox="0 0 20 20"><path d="M10 2L12.4 7.5H18L13.5 11.1L15.3 17L10 13.5L4.7 17L6.5 11.1L2 7.5H7.6Z"/></svg>
+          </div>
+          <div class="badge-text">
+            <span>Industry Recognition</span>
+            <strong>NAHB Remodeler of the Year</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-right">
+      <div class="section-label reveal">Why Élevé</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Built on<br><em>Precision &</em><br>Integrity
+      </h2>
+      <div class="why-items">
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-item-icon">
+            <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M6 9L8.5 11.5L13 7"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">Licensed & Fully Insured</div>
+            <div class="why-item-desc">Every contractor is licensed, bonded, and insured. We carry $2M+ in liability coverage so you never worry about anything going wrong.</div>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-item-icon">
+            <svg viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="11" rx="1"/><path d="M5 4V3a1 1 0 0 1 2 0v1M11 4V3a1 1 0 0 1 2 0v1"/><line x1="5" y1="9" x2="13" y2="9"/><line x1="5" y1="12" x2="10" y2="12"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">Transparent, Itemized Pricing</div>
+            <div class="why-item-desc">No surprise invoices. You receive a line-by-line quote before a single nail is driven — and our price doesn't change unless your scope does.</div>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <div class="why-item-icon">
+            <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><polyline points="9,5 9,9 12,11"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">On-Time Delivery, Guaranteed</div>
+            <div class="why-item-desc">We've met our deadline on 97% of projects over 12 years. If we're late through our fault, we credit you $500 per day.</div>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-4">
+          <div class="why-item-icon">
+            <svg viewBox="0 0 18 18"><polygon points="9,2 11.4,7.2 17,7.8 12.9,11.8 14.1,17.4 9,14.5 3.9,17.4 5.1,11.8 1,7.8 6.6,7.2"/></svg>
+          </div>
+          <div>
+            <div class="why-item-title">Premium Materials Only</div>
+            <div class="why-item-desc">We source from top-tier suppliers. Every tile, fixture, and finish is selected to maximize beauty and durability for 20+ years.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     PROCESS SECTION
+============================================= -->
+<section id="process">
+  <div class="section-header" style="text-align:center;">
+    <div class="section-label reveal" style="justify-content:center;">How It Works</div>
+    <h2 class="section-title reveal reveal-delay-1" style="margin: 0 auto; text-align:center;">
+      Simple Process.<br><em>Extraordinary Results.</em>
+    </h2>
+    <p class="section-desc reveal reveal-delay-2" style="margin: 1rem auto 0; text-align:center;">We take the stress out of renovation so you can focus on the excitement of transformation.</p>
+  </div>
+
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num-circle"><span class="step-num">01</span></div>
+      <h3 class="step-title">Free Consultation</h3>
+      <p class="step-desc">We visit your home, listen to your vision, and assess the full scope. No pressure, no obligation — just a genuine conversation about what's possible.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num-circle"><span class="step-num">02</span></div>
+      <h3 class="step-title">Design & Planning</h3>
+      <p class="step-desc">Our design team creates 3D renders and an itemized proposal. You'll know exactly what you're getting before any work begins.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num-circle"><span class="step-num">03</span></div>
+      <h3 class="step-title">Build & Craft</h3>
+      <p class="step-desc">Our licensed crew gets to work on your timeline. Weekly updates keep you informed and in control throughout the entire process.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num-circle"><span class="step-num">04</span></div>
+      <h3 class="step-title">Reveal & Warranty</h3>
+      <p class="step-desc">We do a final walkthrough together. Once you're 100% satisfied, you receive a 5-year craftsmanship warranty — in writing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     TESTIMONIALS
+============================================= -->
+<section id="testimonials">
+  <div class="section-header">
+    <div class="section-label reveal">Client Stories</div>
+    <h2 class="section-title reveal reveal-delay-1">
+      Homeowners Who<br><em>Believe in Us</em>
+    </h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"We hired Élevé for a full kitchen and master bath remodel. What blew me away wasn't just the quality — it was how stress-free the entire experience was. They showed up when they said they would, communicated daily, and delivered something even better than what we'd imagined."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div>
+          <div class="testi-name">Sarah & Ryan M.</div>
+          <div class="testi-detail">Bellevue, WA</div>
+          <span class="testi-result">Kitchen + Bath · $185K project</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"After two bad experiences with other contractors, I was skeptical. Élevé changed everything. They added a second story addition on our 1960s rambler, and the result is stunning. Neighbors stop and ask who did it every week. Worth every penny."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JL</div>
+        <div>
+          <div class="testi-name">Jonathan L.</div>
+          <div class="testi-detail">Kirkland, WA</div>
+          <span class="testi-result">Second Story Addition · $310K project</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"From the first consultation to the final reveal, every single person on the Élevé team was professional, passionate, and meticulous. Our outdoor living space now feels like a luxury resort. I've already referred three friends, and they all had equally incredible experiences."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">MC</div>
+        <div>
+          <div class="testi-name">Maria C.</div>
+          <div class="testi-detail">Redmond, WA</div>
+          <span class="testi-result">Outdoor Pavilion + Landscaping · $140K project</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     CTA SECTION
+============================================= -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-urgency reveal">
+      <span class="cta-dot"></span>
+      Limited Slots — Only 4 Consultation Spots Remaining This Month
+    </div>
+    <h2 class="cta-title reveal reveal-delay-1">
+      Your Dream Home<br>Is <em>One Call Away</em>
+    </h2>
+    <p class="cta-sub reveal reveal-delay-2">Book your free, no-obligation consultation today. Our team will help you plan your renovation and provide a detailed quote — at no cost to you.</p>
+    <div class="cta-btns reveal reveal-delay-3">
+      <a href="#contact" class="btn-primary">
+        Book Free Consultation
+        <span class="btn-arrow"></span>
+      </a>
+      <a href="tel:+12065550199" class="btn-secondary">
+        Call (206) 555-0199
+        <span class="btn-arrow"></span>
+      </a>
+    </div>
+    <p class="cta-note reveal reveal-delay-4">No obligation. No pressure. Just honest expertise.</p>
+  </div>
+</section>
+
+<!-- =============================================
+     CONTACT / BOOKING FORM
+============================================= -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <div class="section-label reveal">Get In Touch</div>
+      <h2 class="section-title reveal reveal-delay-1">
+        Start Your<br><em>Transformation</em>
+      </h2>
+      <p class="section-desc reveal reveal-delay-2" style="margin-top:1rem;">Fill out the form and a senior project advisor will contact you within 24 hours to schedule your free in-home consultation.</p>
+
+      <div class="contact-info reveal reveal-delay-3">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 16 16"><path d="M13 11.5L11 13.5C9.5 13.5 6 12 4 10 2 8 0.5 4.5 0.5 3L2.5 1 5 5.5 3.5 7C4.5 9 7 11.5 9 12.5L10.5 11 13 11.5Z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Phone</div>
+            <div class="contact-item-val">(206) 555-0199</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 16 16"><rect x="1" y="3" width="14" height="10" rx="1"/><path d="M1 4L8 9L15 4"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Email</div>
+            <div class="contact-item-val">hello@eleveconstruct.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 16 16"><circle cx="8" cy="7" r="3"/><path d="M8 1C4.7 1 2 3.7 2 7c0 4.5 6 8 6 8s6-3.5 6-8c0-3.3-2.7-6-6-6z"/></svg>
+          </div>
+          <div>
+            <div class="contact-item-title">Service Area</div>
+            <div class="contact-item-val">Seattle Metro · Pacific Northwest</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-wrap reveal reveal-delay-2">
+      <div id="contactForm">
+        <div class="form-row">
+          <div>
+            <label class="form-label" for="fname">First Name</label>
+            <input class="form-input" type="text" id="fname" placeholder="John" />
+          </div>
+          <div>
+            <label class="form-label" for="lname">Last Name</label>
+            <input class="form-input" type="text" id="lname" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-input" type="email" id="email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">Phone Number</label>
+          <input class="form-input" type="tel" id="phone" placeholder="(206) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="project">Project Type</label>
+          <select class="form-select" id="project">
+            <option value="" disabled selected>Select your project type</option>
+            <option>Full Home Renovation</option>
+            <option>Kitchen Remodel</option>
+            <option>Bathroom / Spa</option>
+            <option>Addition or Expansion</option>
+            <option>Outdoor Living</option>
+            <option>Interior Architecture</option>
+            <option>Other / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Tell Us About Your Vision</label>
+          <textarea class="form-textarea" id="message" placeholder="Describe your project, timeline, or any questions..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">
+          Request Free Consultation
+        </button>
+        <p class="form-note">🔒 Your information is never shared. We respond within 24 hours.</p>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <div class="form-success-icon">✦</div>
+        <h3 class="form-success-title">We'll Be in Touch</h3>
+        <p class="form-success-sub">Thank you for reaching out. A senior project advisor will contact you within 24 hours to schedule your free in-home consultation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     FOOTER
+============================================= -->
+<footer>
+  <div class="footer-logo">Élevé<span>.</span></div>
+  <div class="footer-copy">© 2026 Élevé Construction Group. All rights reserved. Licensed • Bonded • Insured</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">License #ELEVCG001</a>
+  </div>
+</footer>
+
+<!-- =============================================
+     JAVASCRIPT
+============================================= -->
+<script>
+  // ===== CURSOR =====
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = -100, mouseY = -100;
+  let ringX = -100, ringY = -100;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .service-card, .portfolio-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hovering'); cursorRing.classList.add('hovering'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hovering'); cursorRing.classList.remove('hovering'); });
+  });
+
+  // ===== NAV SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }, { passive: true });
+
+  // ===== MOBILE MENU =====
+  const mobileMenu = document.getElementById('mobileMenu');
+  const hamburger = document.getElementById('hamburger');
+
+  function toggleMobile() {
+    mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ===== SCROLL REVEAL =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ===== PORTFOLIO HOVER (touch support) =====
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    item.addEventListener('touchstart', () => {
+      item.querySelector('.portfolio-overlay').style.opacity = '1';
+    }, { passive: true });
+    item.addEventListener('touchend', () => {
+      setTimeout(() => {
+        item.querySelector('.portfolio-overlay').style.opacity = '0';
+      }, 1200);
+    }, { passive: true });
+  });
+
+  // ===== FORM SUBMISSION =====
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const project = document.getElementById('project').value;
+
+    if (!fname || !email || !project) {
+      // Shake validation
+      const inputs = [
+        document.getElementById('fname'),
+        document.getElementById('email'),
+        document.getElementById('project')
+      ];
+      inputs.forEach(inp => {
+        if (!inp.value.trim()) {
+          inp.style.borderColor = '#c0392b';
+          inp.style.animation = 'shake 0.4s ease';
+          setTimeout(() => {
+            inp.style.animation = '';
+            inp.style.borderColor = '';
+          }, 600);
+        }
+      });
+      return;
+    }
+
+    document.getElementById('contactForm').style.opacity = '0';
+    document.getElementById('contactForm').style.transform = 'translateY(10px)';
+    setTimeout(() => {
+      document.getElementById('contactForm').style.display = 'none';
+      const success = document.getElementById('formSuccess');
+      success.classList.add('show');
+      success.style.opacity = '0';
+      success.style.transform = 'translateY(10px)';
+      requestAnimationFrame(() => {
+        success.style.transition = 'opacity 0.5s, transform 0.5s';
+        success.style.opacity = '1';
+        success.style.transform = 'translateY(0)';
+      });
+    }, 300);
+  }
+
+  // ===== SMOOTH ANCHOR SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ===== HERO PARALLAX =====
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroArt = document.querySelector('.hero-bg-art');
+    const heroGlow = document.querySelector('.hero-bg-glow');
+    if (heroArt) heroArt.style.transform = `translateY(${scrollY * 0.2}px)`;
+    if (heroGlow) heroGlow.style.transform = `translateY(${scrollY * 0.1}px)`;
+  }, { passive: true });
+</script>
+
+<style>
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+</style>
+
+</body>
+</html>
